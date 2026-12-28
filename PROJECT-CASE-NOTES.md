@@ -139,7 +139,7 @@ Kotlin, Jetpack Compose, AndroidX Media3, Innertube, NewPipeExtractor, Room, OkH
 **Status:** Experimental Android app
 
 ### Overview
-WislafaAI is a separate Android experiment focused on local LLM chat and private, offline knowledge. It is not the discontinued Winatra AI project; this repository remains in the selected archive because it is a distinct codebase.
+WislafaAI is a separate Android experiment focused on local LLM chat and private, offline knowledge. This separate codebase remains in the selected archive because it is a distinct local-AI experiment.
 
 ### Implementation notes
 The README documents a Kotlin Android app with Chat, Knowledge, and Model areas. It supports downloading a small Qwen2.5 model or installing a model file, stores knowledge entries in SQLite, and describes on-device screen capture/OCR. Chat and saved knowledge are designed to work offline after model setup.
@@ -151,7 +151,7 @@ Install local model → Capture / add knowledge → Store in SQLite → Ask loca
 Checked README.md, MainActivity.kt, and Gradle files in the public WislafaAI repository.
 
 ### Scope and limitations
-Experimental Android application; not presented as a released commercial product or as the abandoned Winatra AI project.
+Experimental Android application; not presented as a released commercial product.
 
 ### Technologies
 Kotlin, Android, Qwen2.5 0.5B, SQLite, On-device OCR, Local LLM
@@ -289,3 +289,31 @@ Node.js, TypeScript, Express, Baileys, Google Gemini, React / Vite
 ### Links
 - Private source; not linked publicly.
 
+
+
+## 12 — Swing Breakout V2.0
+
+**Type:** TradingView / Technical Analysis Tool  
+**Status:** Public TradingView script
+
+### Overview
+Swing Breakout V2.0 is a custom TradingView indicator previously featured in the older WiznAlgo portfolio. It represents an earlier strand of the owner's work exploring swing structure and breakout areas.
+
+### Implementation notes
+The legacy portfolio identifies it as a custom indicator for swing-structure mapping and breakout-area confirmation. The older page links to a public TradingView script and a separate indicator-service page.
+
+### High-level flow
+Review swing structure → Identify potential breakout area → Use chart overlay as an analysis aid → Apply independent risk review
+
+### Evidence reviewed
+Checked the legacy `Portofolio-WiznAlgo` README and `src/App.jsx`, which link to the published Swing Breakout V2.0 TradingView script.
+
+### Scope and limitations
+This is a chart-analysis aid, not a trading signal guarantee. No backtest results, win rate, accuracy, profitability, or current maintenance status are claimed. Trading decisions require independent validation and risk controls.
+
+### Technologies
+Pine Script, TradingView, Market Structure, Breakout Analysis
+
+### Links
+- [Open TradingView script](https://www.tradingview.com/script/kiyXAEYU-Swing-Breakout-V2-0/)
+- [Indicator service page](https://lynk.id/mazalgo)
