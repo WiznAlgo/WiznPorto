@@ -1,45 +1,53 @@
 # WiznAlgo Portfolio
 
-An independently implemented static portfolio website for WiznAlgo. The visual direction takes inspiration from the **Architectural Editorial Studio** approach in [RyHarJr/portofoliov2](https://github.com/RyHarJr/portofoliov2): large condensed display type, mono metadata rails, restrained accent color, a light editorial gallery, and a dark studio band. No source code or assets from that repository are copied into this project.
+A responsive portfolio for WiznAlgo with an **Architectural Editorial Studio** visual direction inspired by the public reference [RyHarJr/portofoliov2](https://github.com/RyHarJr/portofoliov2). This is an independent implementation: no source code or assets are copied from the reference project.
 
-## Included
+## Features
 
-- Responsive one-page portfolio (desktop, tablet, mobile)
-- English / Indonesian copy toggle
-- Light / dark theme toggle (saved locally in the browser)
-- Project filters
-- Expandable project notes
-- Scroll reveal, reading progress, back-to-top control
-- Project status and private/public source distinctions
+- Responsive editorial layout with English / Indonesian copy toggle and light / dark theme.
+- Hero portrait with animated technology/tool orbits. The profile photo is supplied by the owner.
+- Magnetic buttons, card spotlight, subtle 3D card tilt, scroll reveal, sticky compact header, dropdown navigation, custom pointer cursor, smooth scrolling, and back-to-top control.
+- Accessible project case-study dialog with high-level flow diagrams, stack labels, evidence notes, and scope limitations.
+- Project filters and expandable project notes.
+- Reduced-motion and touch-device fallbacks.
 
-## Project curation
+## Project documentation approach
 
-The portfolio contains 11 selected entries. CEIR Prime is the flagship business case study; legacy panel and bot work is consolidated into this case study rather than presented as separate entries.
+The owner noted that project documentation was not consistently written at the time the work was built. To address that, this portfolio includes **editorial case notes** synthesized from accessible README files, package manifests, checked source files, and owner-provided context. The site states this boundary inside every dossier. It does not invent metrics, client results, production readiness, screenshots, testimonials, or undocumented functionality. The abstract project covers are illustrations, not screenshots of the real applications.
 
-Private repositories are not linked. The WhatsApp AI Assistant prototype is described only at a high level, with personal prompt material omitted. Prototype, blueprint, experimental, deployed, and active-business statuses are kept distinct.
+The complete notes are available at `case-studies/PROJECT-CASE-NOTES.md`.
+
+## Visual assets
+
+- `assets/wisnu-orbit.webp` — portrait supplied by the owner, cropped for the central orbital hero.
+- Project covers use CSS-generated editorial artwork instead of invented product screenshots.
 
 ## Run locally
 
-This is a static site. Open `index.html` in a browser, or serve the directory with any static web server.
-
-For example:
+Open `index.html` in a browser, or use a local static server:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`.
+Then visit `http://localhost:8000`. No build process, backend, or API key is required.
 
 ## Deploy
 
-Import this folder/repository into Vercel as a static site. No build command or environment variables are required.
+Import the folder/repository into Vercel as a static site. No build command or environment variables are needed.
 
 ## Files
 
-- `index.html` — content and structure
-- `styles.css` — responsive visual system
-- `script.js` — language/theme toggles, filters, and small interactions
+- `index.html` — page structure and content.
+- `styles.css` — editorial design and animation layer.
+- `script.js` — language/theme, project filters, interaction effects, and case-study dialog.
+- `projects.json` — structured project catalogue.
+- `case-studies/PROJECT-CASE-NOTES.md` — generated project documentation.
+- `assets/wisnu-orbit.webp` — hero portrait.
 
-## Content accuracy
+## Interaction accessibility
 
-Descriptions are based on the accessible repository files and information supplied by the owner. Some private projects are intentionally summarized without source links or operational details. A public live URL is only shown where one was supplied and confirmed.
+- Keyboard navigation remains supported; focus outlines are preserved.
+- Custom cursor and 3D tilt are limited to fine-pointer devices.
+- Motion effects are reduced when `prefers-reduced-motion: reduce` is enabled.
+- The orbit animation is disabled on touch and reduced-motion setups to keep the page comfortable and performant.
