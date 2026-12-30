@@ -1,78 +1,88 @@
-# WiznAlgo — Dark Systems Portfolio
+# WiznAlgo Portfolio
 
-A responsive, static personal portfolio for WiznAlgo. The design brings back the dark navy / cyan identity and original brand mark from the older WiznAlgo portfolio, while keeping the project archive and evidence-led case dossiers from the newer version.
+A responsive personal portfolio for **WiznAlgo**. The site is built with HTML, CSS, and vanilla JavaScript, with a small Three.js scene for the interactive technology-orbit section.
 
-## What's included
-
-- Dark-only visual system based on the older WiznAlgo site: midnight navy, cyan highlights, soft grid / glow layers, and the original logo.
-- Hero portrait with a technology orbit (JavaScript, TypeScript, Kotlin, React, Node.js, Next.js, Vercel, AI coding tools, GitHub, Cloudflare, plus clearly-labelled tool exploration).
-- Vanta.js `NET` background on desktop pointers, with a CSS fallback for mobile, reduced-motion preferences, or unavailable WebGL.
-- Rough Notation marks on selected phrases.
-- A small original Lottie orbit animation in `assets/orbit-lottie.json`, with an SVG fallback.
-- Sticky header, responsive navigation dropdown, language switch, magnetic buttons, card spotlight / tilt, scroll reveal, custom cursor on mouse devices, smooth scrolling, reading-progress indicator, project filters, case-study dialogs, and back-to-top.
-- 12 curated project entries with status labels and project dossiers. The retired AirBot iteration is not a separate card; older related iterations are consolidated under the CEIR Prime case study. The discontinued Raden Unlock business is excluded.
-- Contact links retained from the previous portfolio (GitHub, email, WhatsApp), alongside the legacy Swing Breakout V2.0 TradingView link.
-
-## Project documentation approach
-
-Many projects did not have a formal case-study document. The included `PROJECT-CASE-NOTES.md` and on-page project dossiers are editorial summaries prepared from repository READMEs, inspected source structure, and project-owner context. They are not presented as original technical specifications, client testimonials, or production audits. Visual cards are abstract illustrations, not fabricated product screenshots. Where a project is experimental, private, or based on sample data, its status is explicitly labelled.
-
-## Files
+## Project structure
 
 ```text
-wiznalgo-portfolio/
-├── index.html
-├── styles.css
-├── script.js
-├── projects.json
-├── PROJECT-CASE-NOTES.md
-├── case-studies/
-│   └── PROJECT-CASE-NOTES.md
-└── assets/
-    ├── wisnu-orbit.webp
-    └── orbit-lottie.json
+.
+├── index.html                  Main page
+├── styles.css                  Design system and responsive styles
+├── script.js                   Interactions and page behavior
+├── data.js                     Bilingual content and project dossiers
+├── stack-orbit.js              Three.js technology-orbit scene
+├── projects.json               Curated project catalog data
+├── assets/
+│   └── orbit-lottie.json       Hero animation data
+├── src/assets/images/          Local portrait/image assets
+├── scripts/build.mjs           Static production build script
+├── server.js                   Local Express development server
+├── vercel.json                 Vercel static deployment configuration
+└── PROJECT-CASE-NOTES.md       Project research notes and limitations
 ```
 
-The original logo is loaded from the public asset in the previous repository:
-`WiznAlgo/Portofolio-WiznAlgo/public/wiznalgo-logo.png` via jsDelivr. If you later move the logo into this site's own `assets/` directory, update the logo URLs in `index.html` and remove the external dependency.
+## Requirements
 
-## Third-party visual libraries
-
-These libraries are loaded from public CDNs in `index.html`:
-
-- [Three.js](https://threejs.org/) + [Vanta.js](https://www.vantajs.com/) for the single hero background effect.
-- [Rough Notation](https://roughnotation.com/) for hand-drawn annotations.
-- [Lottie Web](https://github.com/airbnb/lottie-web) for the small orbit animation.
-
-The page does not require a backend, private API key, or build step. The CSS fallback and static SVG orbit remain usable when a CDN or WebGL effect is unavailable. The animated libraries require an internet connection when the page is opened.
+- Node.js 20 or newer
+- Bun (recommended, because `bun.lock` is included), or npm
 
 ## Run locally
 
-From this folder:
+Recommended — installs the exact versions recorded in `bun.lock`:
 
 ```bash
-python -m http.server 5173
+bun install
+bun run dev
 ```
 
-Then open `http://localhost:5173` in a browser. A local HTTP server is recommended so the Lottie JSON and assets load with normal web URL semantics.
+Alternative — npm resolves the version ranges in `package.json`:
+
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`.
+
+## Checks and production build
+
+```bash
+npm run check
+npm run build
+```
+
+The build command creates a `dist/` folder containing only the deployable website files. It also copies the required Three.js runtime files and the two addons used by `stack-orbit.js` into `dist/vendor/three/`. This keeps the 3D scene working on static hosting without relying on the local Express server.
+
+The `dist/` folder is generated output and is intentionally excluded from Git. Vercel creates it during deployment by running the configured build command. `vercel.json` pins the Framework Preset to “Other” (`framework: null`) because `server.js` and Express are only used for local preview; production is a static HTML/CSS/JavaScript deployment.
+
+## Upload to GitHub
+
+1. Create a new repository on GitHub (or choose the destination repository you own).
+2. Upload the contents of this project folder, including `.gitignore`, `package.json`, `bun.lock`, and `vercel.json`.
+3. Do not upload `node_modules/` or `dist/`.
+4. Keep the repository public only if you are comfortable making the portfolio source public.
 
 ## Deploy to Vercel
 
-1. Put the contents of this folder in a GitHub repository.
-2. Import that repository into Vercel.
-3. Choose **Other** / static site if prompted.
-4. Leave Build Command empty.
-5. Set Output Directory to `.` (the repository root).
-6. Deploy.
+1. Import the GitHub repository into Vercel.
+2. Vercel will detect the included Bun lockfile for dependency installation, then use the build command in `vercel.json` (`npm run build`).
+3. Keep **Root Directory** at the repository root (`./`).
+4. The included `vercel.json` explicitly sets `framework` to `null` (Vercel “Other”) so Vercel does not mistake the local Express preview server for a production Express application. The build command is `npm run build` and the output directory is `dist`. These values in `vercel.json` override the matching project dashboard settings.
+5. Deploy. No environment variables are required by this static portfolio.
 
-## Notes
+If you previously deployed the earlier ZIP and still see the old error, push this corrected `vercel.json` to the same GitHub repository and create a **new deployment**. Do not set the Framework Preset to Express; use **Other** if you need to set it manually.
 
-- The design is intentionally dark-only; the language toggle remains available.
-- Vanta is disabled on small/touch screens and when `prefers-reduced-motion` is enabled to reduce unnecessary GPU work.
-- The old portfolio's percentage-based skill levels and age/experience counters were not carried forward because they are not supported by current, verifiable project evidence.
-- The previous portfolio's brand tagline and contact channels were retained. Earlier listed technologies (Python, MQL4/MQL5, C++, Bash, Pine Script) are marked as prior exploration, not proficiency ratings.
+## Dependencies and external services
 
+- **Express** is used only for the local development server.
+- **Three.js** powers the technology-orbit visualization. Its runtime and required addons are copied into the production output during the build.
+- Google Fonts, Rough Notation, and Lottie Web are loaded from public CDNs in `index.html`; those enhancements require an internet connection. The page includes visual fallbacks where implemented.
+- The favicon and social preview image currently reference the existing public WiznAlgo logo through jsDelivr. This does not modify or depend on a GitHub write operation.
 
-## Legacy portfolio elements retained
+## Source cleanup
 
-This edition reuses the original WiznAlgo logo, dark navy/cyan visual direction, contact channels, and the tagline “Markets are driven by emotion. Code is driven by logic.” The published TradingView indicator **Swing Breakout V2.0** was also restored as a selected project because it is linked from the older public portfolio. Historic skill percentages and unverified experience metrics were not copied.
+The export's `.aistudio/` workspace cache and unreferenced `public/assets/aistudio/` recordings were removed from this GitHub-ready source package. They were not used by the website and included large duplicated recordings. The portrait selected by the page and the other provided portrait source images remain under `src/assets/images/`.
+
+## Project integrity notes
+
+The project catalog and dossiers distinguish deployed work, business systems, collaborative work, private prototypes, experiments, and sample-data prototypes. No private repository source, access token, environment secret, or fabricated performance metric is included in the public portfolio package.
